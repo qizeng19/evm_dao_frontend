@@ -1,0 +1,54 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.pageTitle {
+  margin-bottom: 24px !important;
+  text-align: center;
+}
+
+.notificationsCard {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.notificationItem {
+  padding: 16px;
+  transition: background-color 0.3s;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.notificationItem:hover {
+  background-color: #f5f5f5;
+}
+
+.unread {
+  background-color: #e6f7ff;
+}
+
+.unread:hover {
+  background-color: #bae7ff;
+}
+
+.notificationMessage {
+  margin-bottom: 8px !important;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.notificationTime {
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .pageTitle {
+    font-size: 24px !important;
+  }
+}

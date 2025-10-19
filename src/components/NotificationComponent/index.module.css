@@ -1,0 +1,12 @@
+.carousel {
+    width: 100%;
+    background-color: #364d79;
+}
+
+.carouselItem {
+    height:100px;
+    background: #364d79;
+}
+.customAlert {
+    border-radius: 5px !important
+}

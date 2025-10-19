@@ -1,0 +1,115 @@
+.createCard {
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.1);
+}
+
+.createCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 20px 28px;
+  background: linear-gradient(135deg, rgba(22, 119, 255, 0.08), rgba(91, 141, 239, 0.08));
+}
+
+.createCard :global(.ant-card-body) {
+  padding: 32px 28px 36px;
+}
+
+.header {
+  width: 100%;
+}
+
+.templatesSection {
+  margin-bottom: 8px;
+}
+
+.templateGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.templateCard {
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 20px;
+  cursor: pointer;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  min-height: 200px;
+}
+
+.templateCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+  border-color: rgba(22, 119, 255, 0.4);
+}
+
+.templateCardActive {
+  border-color: #1677ff;
+  box-shadow: 0 24px 48px rgba(22, 119, 255, 0.18);
+  background: linear-gradient(145deg, rgba(22, 119, 255, 0.08), rgba(22, 119, 255, 0.02));
+}
+
+.templateIcon {
+  font-size: 28px;
+  color: #1677ff;
+}
+
+.templateContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.templateTitle {
+  margin: 0;
+  color: #0f172a;
+}
+
+.templateSummary {
+  margin: 0;
+  color: #334155;
+  min-height: 40px;
+}
+
+.templateMeta {
+  margin-top: auto;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tokenRow {
+  border: 1px dashed #cbd5f5;
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(22, 119, 255, 0.03);
+}
+
+.placeholder {
+  padding: 32px;
+  border: 1px dashed #cbd5f5;
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+@media (max-width: 768px) {
+  .createCard :global(.ant-card-body) {
+    padding: 24px 18px 30px;
+  }
+
+  .templateGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .templateCard {
+    min-height: auto;
+  }
+}

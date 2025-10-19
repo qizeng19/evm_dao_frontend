@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL")
+}
+
+// 提案状态枚举
+enum ProposalStatus {
+  PENDING   // 等待投票
+  ACTIVE    // 投票中
+  SUCCEEDED // 投票通过
+  EXECUTED  // 已执行
+  DEFEATED  // 被否决
+  CANCELED  // 已取消
+  EXPIRED   // 已过期
+}
+
+// 提案类型枚举
+enum ProposalType {
+  GENERAL           // 一般提案
+  SHARE_SPLIT       // Share分配比例提案
+  INVESTMENT_SETTINGS // 投资设置提案
+  MODULE_PAYMENT    // 模块支付提案
+  TREASURY_DELAY    // 调整执行等待时间
+  TREASURY_INVESTMENT // 金库投资配置
+  MEMBER_VESTING    // 成员激励发放
+}
+
+// 提案模型
+model Proposal {
+  id               String         @id @default(uuid())
+  proposalId       String?        @unique // 链上提案ID
+  title            String
+  description      String         @db.Text
+  status           ProposalStatus @default(PENDING)
+  proposalType     ProposalType
+  proposer         String         // 提案人地址
+  targets          String[]       // 目标合约地址
+  values           String[]       // 发送的ETH值
+  signatures       String[]       // 函数签名
+  calldatas        String[]       // 调用数据
+  startBlock       Int?           // 开始区块
+  endBlock         Int?           // 结束区块
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  executedAt       DateTime?      // 执行时间
+  
+  // Share分配比例提案的特定字段
+  shareSplit       ShareSplitProposal?
+  
+  // 投票记录
+  votes            Vote[]
+}
+
+// Share分配比例提案详情
+model ShareSplitProposal {
+  id               String   @id @default(uuid())
+  proposal         Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  proposalId       String   @unique
+  members          Int      // 成员比例
+  investors        Int      // 投资者比例
+  market           Int      // 市场比例
+  reserved         Int      // 保留比例
+}
+
+// 投票记录
+model Vote {
+  id               String   @id @default(uuid())
+  proposal         Proposal @relation(fields: [proposalId], references: [id])
+  proposalId       String
+  voter            String   // 投票人地址
+  support          Boolean  // true: 赞成, false: 反对
+  votes            String   // 投票权重
+  reason           String?  @db.Text
+  createdAt        DateTime @default(now())
+  
+  @@unique([proposalId, voter])
+}

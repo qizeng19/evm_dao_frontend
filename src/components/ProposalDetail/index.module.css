@@ -1,0 +1,46 @@
+.detailCard {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.detailCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.detailCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+.statusTag {
+  font-size: 14px;
+  padding: 4px 12px;
+}
+
+.description {
+  background-color: #f9f9f9;
+  padding: 16px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+.timeLeft {
+  background-color: #f6ffed;
+  border: 1px solid #b7eb8f;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #52c41a;
+}
+
+@media (max-width: 768px) {
+  .detailCard :global(.ant-card-head-wrapper) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .detailCard :global(.ant-card-extra) {
+    margin-top: 8px;
+    margin-left: 32px;
+  }
+}

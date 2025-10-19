@@ -1,0 +1,29 @@
+.container {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.memberCard {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.memberCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.memberCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .memberCard :global(.ant-card-extra) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,24 @@
+.walletCard {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.walletCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.walletCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+@media (max-width: 576px) {
+  .walletCard {
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

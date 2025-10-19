@@ -1,0 +1,28 @@
+.home {
+    font-size: 16px;
+}
+.homeIcon {
+    font-size: 20px;
+    margin-right: 5px;
+}
+.auth {
+    width: 60px;
+    cursor: pointer;
+}
+
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.walletConnected {
+    animation: blink 1s infinite !important;
+}

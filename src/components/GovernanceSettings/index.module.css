@@ -1,0 +1,48 @@
+.settingsCard {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.settingsCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.settingsCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+.statCard {
+  width: calc(25% - 18px);
+  min-width: 200px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.formContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.formCard {
+  width: calc(50% - 12px);
+  min-width: 300px;
+}
+
+.formDescription {
+  margin-bottom: 16px !important;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 768px) {
+  .statCard {
+    width: 100%;
+  }
+  
+  .formCard {
+    width: 100%;
+  }
+}

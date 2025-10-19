@@ -1,0 +1,26 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro p {
+  margin: 0;
+  color: #4b5563;
+  max-width: 720px;
+}
+
+.settingsTabs :global(.ant-tabs-nav) {
+  margin-bottom: 24px;
+}
+
+.settingsTabs :global(.ant-tabs-tab) {
+  padding: 12px 16px;
+  font-size: 16px;
+}

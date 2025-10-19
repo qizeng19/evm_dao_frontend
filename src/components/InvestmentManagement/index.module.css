@@ -1,0 +1,51 @@
+.investmentCard {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.investmentCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.investmentCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+.configCard {
+  height: 100%;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.configCard :global(.ant-statistic-title) {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.tokensContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.tokenTag {
+  font-size: 14px;
+  padding: 4px 12px;
+}
+
+@media (max-width: 768px) {
+  .investmentCard :global(.ant-card-head-wrapper) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .investmentCard :global(.ant-card-extra) {
+    margin-top: 8px;
+    margin-left: 0;
+  }
+}

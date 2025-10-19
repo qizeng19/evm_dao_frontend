@@ -1,0 +1,50 @@
+.moduleCard {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.moduleCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.moduleCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+.expandedRow {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.expandedTitle {
+  font-weight: 600;
+  margin-bottom: 12px !important;
+}
+
+.operatorsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.operatorItem {
+  padding: 8px 12px;
+  background-color: white;
+  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .moduleCard :global(.ant-card-head-wrapper) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .moduleCard :global(.ant-card-extra) {
+    margin-top: 8px;
+    margin-left: 0;
+  }
+}

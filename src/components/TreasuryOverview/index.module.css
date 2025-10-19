@@ -1,0 +1,51 @@
+.overviewCard {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.overviewCard :global(.ant-card-head) {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+.overviewCard :global(.ant-card-body) {
+  padding: 24px;
+}
+
+.statCard {
+  height: 100%;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.statCard :global(.ant-statistic-title) {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.statCard :global(.ant-statistic-content) {
+  font-size: 20px;
+}
+
+.distributionRow {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.pieChartPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 150px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .pieChartPlaceholder {
+    margin-bottom: 16px;
+  }
+}
